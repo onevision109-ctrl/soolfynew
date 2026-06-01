@@ -1,0 +1,8 @@
+<div class="wrap" style="padding: 4rem 0;">
+  <h1 style="font-family:'Fraunces',serif; font-size:2.5rem; margin-bottom:2rem;">{{ page_title | default: 'SOOLFY' }}</h1>
+  {% if template contains 'page' %}{{ page.content }}{% endif %}
+  {% if template contains '404' %}<p>Seite nicht gefunden.</p><a href="/" class="btn btn--dark">Zur Startseite</a>{% endif %}
+</div>
+{% schema %}
+{ "name": "main-404", "settings": [] }
+{% endschema %}

@@ -1,0 +1,65 @@
+<section class="hero-video">
+  <div class="hero-video__media">
+    {% if section.settings.video_url != blank %}
+      <video autoplay muted loop playsinline poster="{{ section.settings.video_poster | image_url }}">
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {% else %}
+      <video autoplay muted loop playsinline poster="{{ 'hero-poster.jpg' | asset_url }}">
+        <source src="{{ 'hero-video.mp4' | asset_url }}" type="video/mp4">
+      </video>
+    {% endif %}
+  </div>
+  <div class="hero-video__top">
+    <span>{{ section.settings.top_left }}</span>
+    <span class="hero-video__top-right">{{ section.settings.top_right }}</span>
+  </div>
+  <div class="hero-video__container">
+    <div class="hero-video__content">
+      {% if section.settings.eyebrow != blank %}
+        <div class="hero-video__eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+      <h1 class="hero-video__title">{{ section.settings.title }}</h1>
+      <p class="hero-video__lead">{{ section.settings.lead }}</p>
+      <div class="hero-video__cta-group">
+        <a href="{{ section.settings.cta_url }}" class="btn btn--accent btn--arrow">{{ section.settings.cta_text }}</a>
+        {% if section.settings.cta2_text != blank %}
+          <a href="{{ section.settings.cta2_url }}" class="btn btn--text">{{ section.settings.cta2_text }}</a>
+        {% endif %}
+      </div>
+      <div class="hero-video__meta">
+        <span class="hero-video__meta-item"><span class="stars">★★★★★</span> {{ section.settings.rating }} · {{ section.settings.review_count }} Reviews</span>
+        <span class="hero-video__meta-divider"></span>
+        <span class="hero-video__meta-item">{{ section.settings.meta_1 }}</span>
+        <span class="hero-video__meta-divider"></span>
+        <span class="hero-video__meta-item">{{ section.settings.meta_2 }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Video",
+  "settings": [
+    { "type": "text", "id": "top_left", "label": "Top Left", "default": "SOOLFY · Est. 2026" },
+    { "type": "text", "id": "top_right", "label": "Top Right", "default": "Drop 01 · Live Now" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Limited Edition · Drop 01" },
+    { "type": "richtext", "id": "title", "label": "Titel", "default": "<p>Loungewear,<br>wie deine <em>zweite Haut.</em></p>" },
+    { "type": "textarea", "id": "lead", "label": "Lead Text", "default": "Cropped Top. Wide-Leg Pants. Premium-Stoff. So weich, dass du es vergisst — so editorial, dass du es nicht mehr ausziehst." },
+    { "type": "text", "id": "cta_text", "label": "CTA Text", "default": "Sichern · ab 59,99 €" },
+    { "type": "url", "id": "cta_url", "label": "CTA Link" },
+    { "type": "text", "id": "cta2_text", "label": "Secondary CTA", "default": "Material entdecken" },
+    { "type": "url", "id": "cta2_url", "label": "Secondary CTA Link" },
+    { "type": "text", "id": "rating", "label": "Rating", "default": "4.9" },
+    { "type": "text", "id": "review_count", "label": "Anzahl Reviews", "default": "247" },
+    { "type": "text", "id": "meta_1", "default": "7-10 Tage Lieferzeit" },
+    { "type": "text", "id": "meta_2", "default": "30 Tage Rückgabe" },
+    { "type": "url", "id": "video_url", "label": "Eigenes Video (URL, optional)" },
+    { "type": "image_picker", "id": "video_poster", "label": "Video Poster (optional)" }
+  ],
+  "presets": [
+    { "name": "Hero Video" }
+  ]
+}
+{% endschema %}

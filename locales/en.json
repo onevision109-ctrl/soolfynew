@@ -1,0 +1,33 @@
+{
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "close": "Close",
+    "refresh_page": "Choosing an option refreshes the page"
+  },
+  "general": {
+    "search": { "search": "Search", "placeholder": "Search..." },
+    "404": { "title": "Page not found", "subtext": "The page you were looking for does not exist." },
+    "newsletter_form": { "newsletter_email": "Email", "submit": "Subscribe" }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "quantity": "Quantity",
+      "price": "Price",
+      "regular_price": "Regular price"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Cart",
+      "empty": "Your cart is empty",
+      "continue_browsing": "Continue browsing",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "update": "Update"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+<section class="product-tease" id="product-tease">
+  <div class="wrap">
+    <div class="product-tease__inner">
+      <div class="product-tease__visual">
+        <div class="product-tease__img-stack">
+          <img src="{{ 'pink_1_front.jpg' | asset_url }}" alt="SOOLFY Rosé" class="product-tease__img product-tease__img--1">
+          <img src="{{ 'yellow_1_front.jpg' | asset_url }}" alt="SOOLFY Butter" class="product-tease__img product-tease__img--2">
+          <img src="{{ 'iceblue_1_front.jpg' | asset_url }}" alt="SOOLFY Eisblau" class="product-tease__img product-tease__img--3">
+        </div>
+      </div>
+      <div class="product-tease__copy">
+        <div class="product-tease__tag">{{ section.settings.tag }}</div>
+        <h2 class="product-tease__title">{{ section.settings.title }}</h2>
+        <p class="product-tease__lead">{{ section.settings.lead }}</p>
+        <div class="product-tease__price-row">
+          <div class="product-tease__price">
+            <span class="product-tease__price-now">{{ section.settings.price_now }}</span>
+            <span class="product-tease__price-was">{{ section.settings.price_was }}</span>
+          </div>
+          <span class="product-tease__bundle">{{ section.settings.bundle_text }}</span>
+        </div>
+        <a href="{{ section.settings.cta_url }}" class="btn btn--dark btn--arrow product-tease__cta">{{ section.settings.cta_text }}</a>
+        <div class="product-tease__meta">
+          <span>★★★★★ {{ section.settings.rating }} · {{ section.settings.review_count }} Reviews</span>
+          <span>·</span>
+          <span>Lieferzeit 7-10 Werktage</span>
+          <span>·</span>
+          <span>30 Tage Rückgabe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Tease",
+  "settings": [
+    { "type": "text", "id": "tag", "default": "Drop 01 · Bestseller" },
+    { "type": "richtext", "id": "title", "default": "<p>The <em>Set.</em></p>" },
+    { "type": "textarea", "id": "lead", "default": "Cropped Longsleeve mit Lettuce-Hem. High-Waist Wide-Leg Pants mit Drawstring. Premium-Stoff · 220 g/m². Drei Farben. <strong>Soft like nothing else.</strong>" },
+    { "type": "text", "id": "price_now", "default": "59,99 €" },
+    { "type": "text", "id": "price_was", "default": "89,99 €" },
+    { "type": "richtext", "id": "bundle_text", "default": "<p>oder im Duo: <strong>2 für 99 €</strong></p>" },
+    { "type": "text", "id": "cta_text", "default": "Zum Produkt" },
+    { "type": "url", "id": "cta_url" },
+    { "type": "text", "id": "rating", "default": "4.9" },
+    { "type": "text", "id": "review_count", "default": "247" }
+  ],
+  "presets": [{"name": "Product Tease"}]
+}
+{% endschema %}

@@ -1,0 +1,505 @@
+<div class="wrap">
+  <nav class="breadcrumb">
+    <a href="/">Home</a> · 
+    {% if product.collections.size > 0 %}
+      <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> · 
+    {% endif %}
+    {{ product.title }}
+  </nav>
+
+  <form method="post" action="/cart/add" data-product-form>
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+    {% comment %} Echte Shopify-Varianten für JS (Größe = option1, Farbe = Property) {% endcomment %}
+    <script type="application/json" data-set-variants>{{ product.variants | json }}</script>
+    <script>
+      window.SOOLFY_DUO_PRICE = parseFloat("{{ section.settings.bundle_price | replace: '€', '' | replace: '.', '' | replace: ',', '.' | strip }}") || 99;
+      window.SOOLFY_DUO_URL = "{{ section.settings.duo_url | default: '/products/lounge-duo' }}";
+    </script>
+
+    <div class="product-layout">
+      <!-- GALLERY -->
+      <div class="gallery" data-gallery>
+        <div class="gallery__main">
+          <!-- Video Slide (Slide 0) -->
+          <div class="gallery__main-item gallery__main-video is-active" data-slide="0">
+            <video autoplay muted loop playsinline poster="{{ 'hero-poster.jpg' | asset_url }}">
+              <source src="{{ 'hero-video.mp4' | asset_url }}" type="video/mp4">
+            </video>
+          </div>
+
+          <!-- Color Images: 4 pro Farbe -->
+          {% assign color_data = section.settings.color_data | split: '|' %}
+          {% for color_block in color_data %}
+            {% assign parts = color_block | split: ':' %}
+            {% assign cname = parts[0] %}
+            {% assign cimgs = parts[1] | split: ',' %}
+            {% for img in cimgs %}
+              {% assign slide = forloop.index %}
+              <div class="gallery__main-item" data-color="{{ cname }}" data-slide="{{ slide }}">
+                <img src="{{ img | asset_url }}" alt="SOOLFY {{ cname }} View {{ slide }}">
+              </div>
+            {% endfor %}
+          {% endfor %}
+
+          <div class="gallery__badges">
+            {% if product.tags contains 'bestseller' %}
+              <span class="gallery__badge gallery__badge--bestseller">Bestseller</span>
+            {% endif %}
+            {% if product.compare_at_price > product.price %}
+              {% assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+              <span class="gallery__badge gallery__badge--sale">−{{ discount }}%</span>
+            {% endif %}
+          </div>
+          <button type="button" class="gallery__nav gallery__nav--prev" data-prev aria-label="Vorheriges">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="gallery__nav gallery__nav--next" data-next aria-label="Nächstes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <span class="gallery__count" data-count>▶ Video</span>
+        </div>
+
+        <div class="gallery__thumbs">
+          <!-- Video Thumb -->
+          <button type="button" class="gallery__thumb gallery__thumb--video is-active" data-slide="0">
+            <img src="{{ 'hero-poster.jpg' | asset_url }}" alt="Video">
+            <span class="gallery__thumb-play">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l15 8L5 20z"/></svg>
+            </span>
+          </button>
+          <!-- Color Thumbs -->
+          {% for color_block in color_data %}
+            {% assign parts = color_block | split: ':' %}
+            {% assign cname = parts[0] %}
+            {% assign cimgs = parts[1] | split: ',' %}
+            {% if cname == 'Rosé' %}
+              <div class="gallery__thumbs-color" data-color="{{ cname }}" style="display:flex;">
+            {% else %}
+              <div class="gallery__thumbs-color" data-color="{{ cname }}" style="display:none;">
+            {% endif %}
+              {% for img in cimgs %}
+                <button type="button" class="gallery__thumb{% if forloop.first %} is-active{% endif %}" data-color="{{ cname }}" data-slide="{{ forloop.index }}">
+                  <img src="{{ img | asset_url }}" alt="">
+                </button>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="product-info">
+        <div class="product-info__eyebrow">{{ section.settings.eyebrow }}</div>
+        <h1 class="product-info__title">{{ section.settings.title }}</h1>
+        <div class="product-info__rating">
+          <span class="stars">★★★★★</span>
+          <strong style="color:var(--fg)">{{ section.settings.rating }}</strong>
+          <span>·</span>
+          <a href="#reviews">{{ section.settings.review_count }} Reviews</a>
+        </div>
+        <p class="product-info__short">{{ section.settings.short_description }}</p>
+
+        <hr class="product-info__divider">
+
+        <!-- BUNDLE SELECTOR -->
+        <div class="bundle-selector">
+          <label class="bundle-selector__label">Wähle dein Set</label>
+          <div class="bundle-option" data-bundle="1">
+            <span class="bundle-option__radio"></span>
+            <div class="bundle-option__info">
+              <p class="bundle-option__title">1 Soft Lounge <em>Set</em></p>
+              <p class="bundle-option__sub">Drop 01 · Limited Edition</p>
+            </div>
+            <div class="bundle-option__price">
+              <div class="bundle-option__price-now">{{ section.settings.single_price }}</div>
+              <span class="bundle-option__price-was">{{ section.settings.single_price_was }}</span>
+            </div>
+          </div>
+          <div class="bundle-option is-active" data-bundle="2">
+            <span class="bundle-option__radio"></span>
+            <div class="bundle-option__info">
+              <p class="bundle-option__title">The Lounge <em>Duo</em> <span class="bundle-option__badge">⭐ Best Value</span></p>
+              <p class="bundle-option__sub">2 Sets · spare <strong>21 €</strong> · Match mit Bestie</p>
+            </div>
+            <div class="bundle-option__price">
+              <div class="bundle-option__price-now">{{ section.settings.bundle_price }}</div>
+              <span class="bundle-option__price-was">{{ section.settings.bundle_price_was }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SINGLE COLOR -->
+        <div class="color-block is-hidden" data-single-color-block>
+          <div class="color-block__label">
+            <strong>Farbe: <span class="val" data-single-color-name>Rosé</span></strong>
+            <span class="val">3 Farben</span>
+          </div>
+          <div class="color-row" data-single-colors>
+            <button type="button" class="color-pick is-active" data-color="Rosé" style="--c: #F2C8B5"></button>
+            <button type="button" class="color-pick" data-color="Butter" style="--c: #F4E69A"></button>
+            <button type="button" class="color-pick" data-color="Eisblau" style="--c: #BCDFEA"></button>
+          </div>
+        </div>
+
+        <!-- DUAL COLOR + SIZE -->
+        <div class="bundle-colors is-visible" data-dual-colors>
+          <div class="bundle-colors__title">💕 Konfiguriere deine 2 Sets — Match-Style</div>
+          <div class="bundle-colors__row">
+            <div class="bundle-color-card">
+              <div class="bundle-color-card__label">
+                <span>Set 1</span>
+                <span class="bundle-color-card__current"><span data-set1-name>Rosé</span> · <span data-set1-size>M</span></span>
+              </div>
+              <div class="bundle-color-card__field">
+                <span class="bundle-color-card__field-label">Farbe</span>
+                <div class="bundle-color-card__swatches" data-set="1">
+                  <button type="button" class="swatch-mini is-active" data-color="Rosé" style="--c: #F2C8B5"></button>
+                  <button type="button" class="swatch-mini" data-color="Butter" style="--c: #F4E69A"></button>
+                  <button type="button" class="swatch-mini" data-color="Eisblau" style="--c: #BCDFEA"></button>
+                </div>
+              </div>
+              <div class="bundle-color-card__field">
+                <span class="bundle-color-card__field-label">Größe</span>
+                <div class="bundle-color-card__sizes" data-set-size="1">
+                  <button type="button" class="size-mini" data-size="XS">XS</button>
+                  <button type="button" class="size-mini" data-size="S">S</button>
+                  <button type="button" class="size-mini is-active" data-size="M">M</button>
+                  <button type="button" class="size-mini" data-size="L">L</button>
+                </div>
+              </div>
+            </div>
+            <div class="bundle-color-card">
+              <div class="bundle-color-card__label">
+                <span>Set 2</span>
+                <span class="bundle-color-card__current"><span data-set2-name>Butter</span> · <span data-set2-size>M</span></span>
+              </div>
+              <div class="bundle-color-card__field">
+                <span class="bundle-color-card__field-label">Farbe</span>
+                <div class="bundle-color-card__swatches" data-set="2">
+                  <button type="button" class="swatch-mini" data-color="Rosé" style="--c: #F2C8B5"></button>
+                  <button type="button" class="swatch-mini is-active" data-color="Butter" style="--c: #F4E69A"></button>
+                  <button type="button" class="swatch-mini" data-color="Eisblau" style="--c: #BCDFEA"></button>
+                </div>
+              </div>
+              <div class="bundle-color-card__field">
+                <span class="bundle-color-card__field-label">Größe</span>
+                <div class="bundle-color-card__sizes" data-set-size="2">
+                  <button type="button" class="size-mini" data-size="XS">XS</button>
+                  <button type="button" class="size-mini" data-size="S">S</button>
+                  <button type="button" class="size-mini is-active" data-size="M">M</button>
+                  <button type="button" class="size-mini" data-size="L">L</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bundle-colors__tip">💡 Beide Sets unabhängig konfigurierbar — perfekt für dich + Bestie</div>
+        </div>
+
+        <!-- SIZE (single) -->
+        <div class="size-block" data-size-block>
+          <div class="size-block__label">
+            <strong>Größe: <span class="val" data-size-name>M</span></strong>
+            <a href="#sizes" class="size-block__helper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13"/><path d="M7 6v3M11 6v3M15 6v3M19 6v3"/></svg>
+              Größentabelle
+            </a>
+          </div>
+          <div class="size-row" data-sizes>
+            <button type="button" class="size-pill" data-size="XS">XS</button>
+            <button type="button" class="size-pill" data-size="S">S</button>
+            <button type="button" class="size-pill is-active" data-size="M">M</button>
+            <button type="button" class="size-pill" data-size="L">L</button>
+          </div>
+          <div class="size-tip">
+            <span class="size-tip__icon">📏</span>
+            <span><strong>Wir empfehlen im Zweifel eine Nummer größer zu wählen.</strong><br>
+            Für genaue Maße in cm — siehe Größentabelle.</span>
+          </div>
+        </div>
+
+        <div class="delivery-info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13l5 5v5h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <div>
+            <strong>Lieferzeit: 7-10 Werktage</strong> · Limited Edition aus Europa-Lager<br>
+            <span>Free Shipping ab 50 € · Klimaneutral mit DHL</span>
+          </div>
+        </div>
+
+        <div class="atc-wrap">
+          <div class="atc-row">
+            <div class="qty-stepper">
+              <button type="button" data-minus>−</button>
+              <input type="number" value="1" min="1" max="10" data-qty>
+              <button type="button" data-plus>+</button>
+            </div>
+            <button type="button" class="atc" data-atc-btn>Duo: Rosé M + Butter M · 99,00 €</button>
+          </div>
+        </div>
+
+        <div class="stock-info">Auf Lager · Versand in 24h</div>
+
+        <div class="payments">
+          <span class="visa">VISA</span><span class="mc">MC</span><span class="paypal">PayPal</span>
+          <span class="klarna">Klarna</span><span>Apple Pay</span><span>Google Pay</span>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-grid__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13l5 5v5h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            <div><strong>Free Shipping</strong><span>Ab 50€ in DE</span></div>
+          </div>
+          <div class="trust-grid__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+            <div><strong>30 Tage Rückgabe</strong><span>Risikofrei testen</span></div>
+          </div>
+          <div class="trust-grid__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <div><strong>Sichere Zahlung</strong><span>SSL · Klarna</span></div>
+          </div>
+          <div class="trust-grid__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6z"/></svg>
+            <div><strong>Premium-Stoff</strong><span>220 g/m²</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- PDP Fabric Section -->
+<section class="pdp-fabric-section">
+  <div class="pdp-fabric-section__inner">
+    <div class="pdp-fabric-swatch-wrap">
+      <img src="{{ 'fabric_pink.jpg' | asset_url }}" data-fabric-color="Rosé" class="fabric-swatch-img is-active">
+      <img src="{{ 'fabric_yellow.jpg' | asset_url }}" data-fabric-color="Butter" class="fabric-swatch-img">
+      <img src="{{ 'fabric_blue.jpg' | asset_url }}" data-fabric-color="Eisblau" class="fabric-swatch-img">
+      <span class="fabric-swatch-label" data-fabric-label style="--c: #F2C8B5">
+        Premium-Stoff · <span data-fabric-name>Rosé</span>
+      </span>
+    </div>
+    <div>
+      <span class="fabric-section__tag" style="display:inline-flex; padding:.5rem 1rem; border:1px solid rgba(255,255,255,.2); border-radius:999px; margin-bottom:1.25rem; font-size:.68rem; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.85);">Das Material</span>
+      <h2>Soft. <em>Stark.</em> Premium.</h2>
+      <p class="pdp-fabric-section__lead">Zweilagiges Premium-Garn mit 220 g/m² Gewicht. Atmungsaktiv. Formbeständig. Knitterarm.</p>
+      <div class="fabric-specs">
+        <div class="fabric-spec"><div class="fabric-spec__num">80%</div><div class="fabric-spec__label">Premium Nylon</div></div>
+        <div class="fabric-spec"><div class="fabric-spec__num">20%</div><div class="fabric-spec__label">Spandex</div></div>
+        <div class="fabric-spec"><div class="fabric-spec__num">220g</div><div class="fabric-spec__label">Stoffgewicht</div></div>
+        <div class="fabric-spec"><div class="fabric-spec__num">2x</div><div class="fabric-spec__label">Zweilagig</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES & DETAILS -->
+<section class="features">
+  <div class="features__head">
+    <span class="features__eyebrow">Crafted in Detail</span>
+    <h2 class="features__title">Made for <em>every moment.</em></h2>
+    <p class="features__lead">Vier Details, die das Set zu deinem neuen Lieblingsteil machen.</p>
+  </div>
+
+  <div class="features__list">
+    <!-- Feature 1: Lettuce Hem -->
+    <div class="feature feature--image-left">
+      <div class="feature__image">
+        <img src="{{ 'pink_4_detail.jpg' | asset_url }}" alt="Lettuce Hem Detail">
+        <span class="feature__image-label">Lettuce-Hem Detail</span>
+      </div>
+      <div class="feature__copy">
+        <div class="feature__icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0 4-2 5-2"/>
+            <path d="M3 24c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0 4-2 5-2" opacity=".5"/>
+          </svg>
+        </div>
+        <span class="feature__tag">01 · Detail</span>
+        <h3 class="feature__heading">Lettuce-Hem <em>Edge.</em></h3>
+        <p class="feature__text">Feiner Wellen-Saum an Ärmel und Cropped-Hem. Verleiht dem Set diesen verspielten, fast romantischen Touch.</p>
+        <ul class="feature__bullets">
+          <li>An Ärmel-Bündchen, Cropped-Hem & Hosen-Bündchen</li>
+          <li>Maschinell mit Stretch-Stitch</li>
+          <li>Behält Form auch nach 50+ Wäschen</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature 2: Wide-Leg -->
+    <div class="feature feature--image-right">
+      <div class="feature__copy">
+        <div class="feature__icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M10 4h12l-1 8h2l-2 16h-12L7 12h2L8 4"/>
+            <path d="M14 4v4M18 4v4M13 14h6"/>
+          </svg>
+        </div>
+        <span class="feature__tag">02 · Fit</span>
+        <h3 class="feature__heading">High-Waist <em>Wide-Leg.</em></h3>
+        <p class="feature__text">Sitzt hoch auf der Taille. Fließt locker an den Beinen. Verstellbarer Drawstring für den perfekten Sitz.</p>
+        <ul class="feature__bullets">
+          <li>High-Waist mit elastischem Bund</li>
+          <li>Verstellbarer Drawstring</li>
+          <li><strong>Zwei tiefe Seitentaschen</strong> — Smartphone-tauglich</li>
+          <li>Innenlänge 75-78 cm (je nach Größe)</li>
+        </ul>
+      </div>
+      <div class="feature__image">
+        <img src="{{ 'iceblue_1_front.jpg' | asset_url }}" alt="Wide-Leg Pants">
+        <span class="feature__image-label">High-Waist Wide-Leg</span>
+      </div>
+    </div>
+
+    <!-- Feature 3: Premium-Stoff -->
+    <div class="feature feature--image-left">
+      <div class="feature__image">
+        <img src="{{ 'fabric_yellow.jpg' | asset_url }}" alt="Premium-Stoff">
+        <span class="feature__image-label">Premium-Stoff · 220g</span>
+      </div>
+      <div class="feature__copy">
+        <div class="feature__icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="16" cy="16" r="11"/>
+            <path d="M16 5c3 3 5 7 5 11s-2 8-5 11M16 5c-3 3-5 7-5 11s2 8 5 11M5 16h22"/>
+          </svg>
+        </div>
+        <span class="feature__tag">03 · Material</span>
+        <h3 class="feature__heading">Premium-<em>Stoff.</em></h3>
+        <p class="feature__text">Zweilagiges Premium-Garn. 80% Nylon für Halt, 20% Spandex für Stretch. Atmungsaktiv, formbeständig und so weich, dass du es vergisst.</p>
+        <div class="feature__specs">
+          <div class="feature__spec"><strong>220</strong><span>g/m² Gewicht</span></div>
+          <div class="feature__spec"><strong>2x</strong><span>Zweilagig</span></div>
+          <div class="feature__spec"><strong>4-Way</strong><span>Stretch</span></div>
+          <div class="feature__spec"><strong>30°C</strong><span>Maschinenwäsche</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 4: Mix & Match -->
+    <div class="feature feature--image-right">
+      <div class="feature__copy">
+        <div class="feature__icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="16" r="7"/>
+            <circle cx="21" cy="16" r="7"/>
+          </svg>
+        </div>
+        <span class="feature__tag">04 · Match Style</span>
+        <h3 class="feature__heading">Made to <em>Match.</em></h3>
+        <p class="feature__text">Drei kuratierte Farben. Eine Garderobe. Trag das Set komplett oder mix die Farben mit deinen anderen Pieces.</p>
+        <div class="feature__color-row">
+          <div class="feature__color-pair">
+            <span class="feature__color-dot" style="background: #F2C8B5"></span>
+            <span class="feature__color-pair-plus">+</span>
+            <span class="feature__color-dot" style="background: #F4E69A"></span>
+            <span class="feature__color-pair-label">Rosé + Butter</span>
+          </div>
+          <div class="feature__color-pair">
+            <span class="feature__color-dot" style="background: #BCDFEA"></span>
+            <span class="feature__color-pair-plus">+</span>
+            <span class="feature__color-dot" style="background: #F2C8B5"></span>
+            <span class="feature__color-pair-label">Eisblau + Rosé</span>
+          </div>
+          <div class="feature__color-pair">
+            <span class="feature__color-dot" style="background: #F4E69A"></span>
+            <span class="feature__color-pair-plus">+</span>
+            <span class="feature__color-dot" style="background: #BCDFEA"></span>
+            <span class="feature__color-pair-label">Butter + Eisblau</span>
+          </div>
+        </div>
+        <p class="feature__tip">💡 Spare <strong>21 €</strong> mit dem Lounge Duo Bundle.</p>
+      </div>
+      <div class="feature__image">
+        <img src="{{ 'pink_2_threequarter.jpg' | asset_url }}" alt="Mix & Match">
+        <span class="feature__image-label">Match-Style</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCORDION -->
+<div class="accordion" id="sizes">
+  <details open>
+    <summary>Beschreibung</summary>
+    <div class="accordion__content">
+      {{ product.description }}
+    </div>
+  </details>
+  <details>
+    <summary>Material & Pflege</summary>
+    <div class="accordion__content">
+      <p><strong>Material:</strong> 80% Premium Nylon · 20% Spandex · Premium-Stoff (zweilagig)</p>
+      <p><strong>Stoffgewicht:</strong> 220 g/m²</p>
+      <p><strong>Pflege:</strong></p>
+      <ul>
+        <li>Sanfte Handwäsche oder Maschine bei max. 30°C (Kaltwäsche)</li>
+        <li>Nicht bürsten · Nicht bleichen</li>
+        <li>Trockenreinigung möglich</li>
+        <li>Flach liegend trocknen (nicht in den Trockner)</li>
+        <li>Bei niedriger Temperatur bügeln, wenn nötig</li>
+      </ul>
+    </div>
+  </details>
+  <details open>
+    <summary>Größentabelle 📏</summary>
+    <div class="accordion__content">
+      <div class="size-recommendation">
+        <strong>📏 So findest du deine Größe:</strong> Miss deinen Brust- und Hüftumfang und vergleiche mit der Tabelle. Im Zweifel die größere Größe wählen — der Schnitt ist entspannt und der 20% Stretch-Anteil passt sich perfekt an.
+      </div>
+      <div class="size-table-block">
+        <h4>Cropped Longsleeve</h4>
+        <table class="size-table">
+          <thead><tr><th>Größe</th><th>DE</th><th>Brust</th><th>Taille</th></tr></thead>
+          <tbody>
+            <tr><td><strong>XS</strong></td><td>34</td><td>80 cm</td><td>62 cm</td></tr>
+            <tr><td><strong>S</strong></td><td>36</td><td>84 cm</td><td>66 cm</td></tr>
+            <tr><td><strong>M</strong></td><td>38</td><td>88 cm</td><td>70 cm</td></tr>
+            <tr><td><strong>L</strong></td><td>40</td><td>92 cm</td><td>74 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="size-table-block">
+        <h4>Wide-Leg Pant</h4>
+        <table class="size-table">
+          <thead><tr><th>Größe</th><th>DE</th><th>Taille</th><th>Hüfte</th><th>Innenlänge</th></tr></thead>
+          <tbody>
+            <tr><td><strong>XS</strong></td><td>34</td><td>62 cm</td><td>112 cm</td><td>75 cm</td></tr>
+            <tr><td><strong>S</strong></td><td>36</td><td>66 cm</td><td>116 cm</td><td>76 cm</td></tr>
+            <tr><td><strong>M</strong></td><td>38</td><td>70 cm</td><td>120 cm</td><td>77 cm</td></tr>
+            <tr><td><strong>L</strong></td><td>40</td><td>74 cm</td><td>124 cm</td><td>78 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="model-info">
+        <strong>Model:</strong> 170 cm · 88 / 64 / 93 · trägt Größe <strong>XS</strong>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>Versand & Rückgabe</summary>
+    <div class="accordion__content">
+      <p><strong>Versand:</strong> Lieferzeit 7-10 Werktage. Free Shipping ab 50€ in Deutschland. Klimaneutral mit DHL.</p>
+      <p><strong>Rückgabe:</strong> 30 Tage kostenlos. Einfach Label drucken, Paket zurücksenden, Geld zurück.</p>
+    </div>
+  </details>
+</div>
+
+{% schema %}
+{
+  "name": "Product Page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Drop 01 · Limited Edition" },
+    { "type": "richtext", "id": "title", "default": "<p>Soft Lounge <em>Set.</em></p>" },
+    { "type": "text", "id": "rating", "default": "4.9" },
+    { "type": "text", "id": "review_count", "default": "247" },
+    { "type": "textarea", "id": "short_description", "default": "2-teiliges Premium-Set. Cropped Longsleeve mit Lettuce-Hem trifft auf High-Waist Wide-Leg-Pants. Aus Premium-Stoff, 220 g/m²." },
+    { "type": "text", "id": "single_price", "default": "59,99 €" },
+    { "type": "text", "id": "single_price_was", "default": "89,99 €" },
+    { "type": "text", "id": "bundle_price", "default": "99 €" },
+    { "type": "text", "id": "bundle_price_was", "default": "119,98 €" },
+    { "type": "textarea", "id": "color_data", "label": "Color Data (Format: Name:img1.jpg,img2.jpg,img3.jpg,img4.jpg|Name2:img1.jpg,...)", "default": "Rosé:pink_1_front.jpg,pink_2_threequarter.jpg,pink_3_back.jpg,pink_4_detail.jpg|Butter:yellow_1_front.jpg,yellow_2_threequarter.jpg,yellow_3_back.jpg,yellow_4_detail.jpg|Eisblau:iceblue_1_front.jpg,iceblue_2_threequarter.jpg,iceblue_3_back.jpg,iceblue_4_detail.jpg" },
+    { "type": "url", "id": "duo_url", "label": "Duo-Produkt Link", "info": "Wohin der Duo-Button führt (z. B. das Lounge-Duo-Produkt)" }
+  ],
+  "presets": [{"name": "Main Product"}]
+}
+{% endschema %}

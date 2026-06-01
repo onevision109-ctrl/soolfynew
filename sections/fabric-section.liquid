@@ -1,0 +1,62 @@
+<section class="fabric-section" id="material">
+  <div class="fabric-section__inner">
+    <div class="fabric-section__visual">
+      <img src="{{ 'fabric_pink.jpg' | asset_url }}" data-fabric-color="Rosé" class="fabric-img is-active" alt="Premium-Stoff Rosé">
+      <img src="{{ 'fabric_yellow.jpg' | asset_url }}" data-fabric-color="Butter" class="fabric-img" alt="Premium-Stoff Butter">
+      <img src="{{ 'fabric_blue.jpg' | asset_url }}" data-fabric-color="Eisblau" class="fabric-img" alt="Premium-Stoff Eisblau">
+      <span class="fabric-section__label" data-fabric-label style="--c: #F2C8B5">
+        Premium-Stoff · <span data-fabric-name>Rosé</span>
+      </span>
+    </div>
+    <div class="fabric-section__copy">
+      <span class="fabric-section__tag">{{ section.settings.tag }}</span>
+      <h2>{{ section.settings.title }}</h2>
+      <p class="fabric-section__lead">{{ section.settings.lead }}</p>
+      <div class="fabric-specs">
+        {% for block in section.blocks %}
+          {% if block.type == 'spec' %}
+            <div class="fabric-spec">
+              <div class="fabric-spec__num">{{ block.settings.number }}</div>
+              <div class="fabric-spec__label">{{ block.settings.label }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="fabric-section__colors" data-fabric-colors>
+        <button type="button" class="fabric-section__color is-active" data-color="Rosé" style="--c: #F2C8B5"></button>
+        <button type="button" class="fabric-section__color" data-color="Butter" style="--c: #F4E69A"></button>
+        <button type="button" class="fabric-section__color" data-color="Eisblau" style="--c: #BCDFEA"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fabric Section",
+  "settings": [
+    { "type": "text", "id": "tag", "default": "Das Material" },
+    { "type": "richtext", "id": "title", "default": "<p>Soft.<br><em>Stark.</em><br>Premium.</p>" },
+    { "type": "textarea", "id": "lead", "default": "Zweilagiges Premium-Garn mit 220 g/m² Gewicht. Atmungsaktiv. Formbeständig. Knitterarm. Fühlt sich an wie eine zweite Haut — gemacht für jeden Moment, jede Stimmung." }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec",
+      "settings": [
+        { "type": "text", "id": "number", "default": "80%" },
+        { "type": "text", "id": "label", "default": "Premium Nylon" }
+      ]
+    }
+  ],
+  "presets": [{"name": "Fabric Section"}],
+  "default": {
+    "blocks": [
+      {"type": "spec", "settings": {"number": "80%", "label": "Premium Nylon — Halt & Form"}},
+      {"type": "spec", "settings": {"number": "20%", "label": "Spandex — Stretch & Bewegung"}},
+      {"type": "spec", "settings": {"number": "220g", "label": "Stoffgewicht pro m²"}},
+      {"type": "spec", "settings": {"number": "2x", "label": "Zweilagig — blickdicht & soft"}}
+    ]
+  }
+}
+{% endschema %}

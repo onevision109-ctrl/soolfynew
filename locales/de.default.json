@@ -1,0 +1,42 @@
+{
+  "accessibility": {
+    "skip_to_text": "Zum Inhalt springen",
+    "close": "Schließen",
+    "refresh_page": "Auswahl ändern, Seite wird aktualisiert"
+  },
+  "general": {
+    "search": {
+      "search": "Suchen",
+      "placeholder": "Suchen..."
+    },
+    "404": {
+      "title": "Seite nicht gefunden",
+      "subtext": "Die Seite konnte nicht gefunden werden."
+    },
+    "newsletter_form": {
+      "newsletter_email": "Email Adresse",
+      "submit": "Anmelden"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In den Warenkorb",
+      "sold_out": "Ausverkauft",
+      "unavailable": "Nicht verfügbar",
+      "on_sale": "Sale",
+      "quantity": "Menge",
+      "price": "Preis",
+      "regular_price": "Normaler Preis"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Warenkorb",
+      "empty": "Dein Warenkorb ist leer",
+      "continue_browsing": "Weiter shoppen",
+      "subtotal": "Zwischensumme",
+      "checkout": "Zur Kasse",
+      "update": "Aktualisieren"
+    }
+  }
+}

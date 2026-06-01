@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "hero-video": { "type": "hero-video" },
+    "trust-strip": { "type": "trust-strip" },
+    "product-tease": { "type": "product-tease" },
+    "color-edit": { "type": "color-edit" },
+    "fabric-section": { "type": "fabric-section" },
+    "video-lifestyle": { "type": "video-lifestyle" },
+    "der-drop": {
+      "type": "der-drop",
+      "settings": {
+        "eyebrow": "Drop 01 + 02",
+        "title": "Der ganze Drop.",
+        "lead": "Loungewear für Zuhause, Sculpting für Bewegung. Beide gemacht aus dem Wunsch, sich gut zu fühlen."
+      },
+      "blocks": {
+        "card-set": {
+          "type": "product_card",
+          "settings": {
+            "title": "Soft Lounge Set",
+            "subtitle": "2-teiliges Set · 3 Farben",
+            "price": "ab 59,99 €",
+            "badge": "Bestseller",
+            "fallback_asset": "pink_1_front.jpg",
+            "link": "/products/soft-lounge-set"
+          }
+        },
+        "card-move": {
+          "type": "product_card",
+          "settings": {
+            "title": "Move Suit",
+            "subtitle": "Sculpting Jumpsuit · 5 Farben",
+            "price": "ab 49,99 €",
+            "badge": "Neu · Drop 02",
+            "fallback_asset": "ms-onyx-front.jpg",
+            "link": "/products/move-suit"
+          }
+        }
+      },
+      "block_order": ["card-set", "card-move"]
+    },
+    "reviews-marquee": { "type": "reviews-marquee" },
+    "guarantee": { "type": "guarantee" }
+  },
+  "order": [
+    "hero-video",
+    "trust-strip",
+    "product-tease",
+    "color-edit",
+    "fabric-section",
+    "video-lifestyle",
+    "der-drop",
+    "reviews-marquee",
+    "guarantee"
+  ]
+}

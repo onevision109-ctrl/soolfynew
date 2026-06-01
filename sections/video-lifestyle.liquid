@@ -1,0 +1,29 @@
+<section class="video-lifestyle">
+  <div class="video-lifestyle__media">
+    <video autoplay muted loop playsinline>
+      <source src="{{ 'motion-video.mp4' | asset_url }}" type="video/mp4">
+    </video>
+  </div>
+  <div class="video-lifestyle__overlay">
+    <div class="video-lifestyle__content">
+      <div class="video-lifestyle__tag">{{ section.settings.tag }}</div>
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.lead }}</p>
+      <a href="{{ section.settings.cta_url }}" class="btn btn--accent btn--arrow">{{ section.settings.cta_text }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video Lifestyle",
+  "settings": [
+    { "type": "text", "id": "tag", "default": "In Motion · Drop 01" },
+    { "type": "richtext", "id": "title", "default": "<p>See it.<br><em>Feel it.</em></p>" },
+    { "type": "textarea", "id": "lead", "default": "Unser Stoff in Bewegung. So weich, dass man es vergisst." },
+    { "type": "text", "id": "cta_text", "default": "Jetzt sichern · ab 59,99 €" },
+    { "type": "url", "id": "cta_url" }
+  ],
+  "presets": [{"name": "Video Lifestyle"}]
+}
+{% endschema %}

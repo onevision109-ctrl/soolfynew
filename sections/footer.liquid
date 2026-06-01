@@ -1,0 +1,57 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <div class="logo">{{ section.settings.logo_text }}<small>{{ section.settings.logo_tagline }}</small></div>
+        <p style="font-size:.88rem;color:var(--muted);margin:.85rem 0 0;line-height:1.6;max-width:280px;">
+          {{ section.settings.tagline }}
+        </p>
+      </div>
+      {% for block in section.blocks %}
+        {% if block.type == 'menu' %}
+          <div>
+            <h4>{{ block.settings.title }}</h4>
+            <ul>
+              {% for link in linklists[block.settings.menu].links %}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="site-footer__bottom">
+      <span>{{ section.settings.copyright }}</span>
+      <span>VISA · MC · PayPal · Klarna · Apple Pay</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "logo_text", "default": "SOOLFY" },
+    { "type": "text", "id": "logo_tagline", "default": "soft loungewear" },
+    { "type": "textarea", "id": "tagline", "default": "Premium-Loungewear, Made in Germany. Soft like nothing else." },
+    { "type": "text", "id": "copyright", "default": "© 2026 SOOLFY. Alle Rechte vorbehalten." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {"type": "menu", "settings": {"title": "Shop", "menu": "footer-shop"}},
+      {"type": "menu", "settings": {"title": "Hilfe", "menu": "footer-help"}},
+      {"type": "menu", "settings": {"title": "SOOLFY", "menu": "footer-brand"}}
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+<section class="guarantee">
+  <div class="guarantee__inner">
+    <span class="guarantee__seal">{{ section.settings.seal }}</span>
+    <h2 class="guarantee__title">{{ section.settings.title }}</h2>
+    <p class="guarantee__text">{{ section.settings.text }}</p>
+    <div style="display:flex; gap:.85rem; justify-content:center; flex-wrap:wrap;">
+      <a href="{{ section.settings.cta_url }}" class="btn btn--accent btn--arrow">{{ section.settings.cta_text }}</a>
+      {% if section.settings.cta2_text != blank %}
+        <a href="{{ section.settings.cta2_url }}" class="btn btn--ghost-light">{{ section.settings.cta2_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Guarantee CTA",
+  "settings": [
+    { "type": "text", "id": "seal", "default": "Drop 01 · Limited Edition" },
+    { "type": "richtext", "id": "title", "default": "<p>Bereit für<br>dein <em>Set?</em></p>" },
+    { "type": "textarea", "id": "text", "default": "Wenn weg, dann weg. Free Shipping ab 50 €, 30 Tage Rückgabe — Risiko = null." },
+    { "type": "text", "id": "cta_text", "default": "Jetzt sichern · ab 59,99 €" },
+    { "type": "url", "id": "cta_url" },
+    { "type": "text", "id": "cta2_text", "default": "Colors entdecken" },
+    { "type": "url", "id": "cta2_url" }
+  ],
+  "presets": [{"name": "Guarantee CTA"}]
+}
+{% endschema %}

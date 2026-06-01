@@ -1,0 +1,81 @@
+<section class="reviews">
+  <div class="reviews__head">
+    <div class="reviews__title-block">
+      <p class="reviews__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.title }}</h2>
+    </div>
+    <div class="reviews__big-rating">
+      <div class="reviews__big-num">{{ section.settings.rating }}</div>
+      <div class="reviews__big-stars">★★★★★</div>
+      <div class="reviews__big-meta">aus {{ section.settings.review_count }} verifizierten Reviews</div>
+    </div>
+  </div>
+  <div class="reviews__track">
+    {% for block in section.blocks %}
+      {% if block.type == 'review' %}
+        <div class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <blockquote class="review-card__quote">{{ block.settings.quote }}</blockquote>
+          <div class="review-card__author">
+            <div class="review-card__avatar">{{ block.settings.initials }}</div>
+            <div>
+              <div class="review-card__name">{{ block.settings.name }}</div>
+              <div class="review-card__meta">✓ {{ block.settings.product }}</div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+    {% comment %}Duplicate for infinite{% endcomment %}
+    {% for block in section.blocks %}
+      {% if block.type == 'review' %}
+        <div class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <blockquote class="review-card__quote">{{ block.settings.quote }}</blockquote>
+          <div class="review-card__author">
+            <div class="review-card__avatar">{{ block.settings.initials }}</div>
+            <div>
+              <div class="review-card__name">{{ block.settings.name }}</div>
+              <div class="review-card__meta">✓ {{ block.settings.product }}</div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews Marquee",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Sie tragen es" },
+    { "type": "richtext", "id": "title", "default": "<p>Sie sind <em>obsessed.</em></p>" },
+    { "type": "text", "id": "rating", "default": "4.9" },
+    { "type": "text", "id": "review_count", "default": "247" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote" },
+        { "type": "text", "id": "name" },
+        { "type": "text", "id": "initials", "info": "z.B. LS" },
+        { "type": "text", "id": "product" }
+      ]
+    }
+  ],
+  "presets": [{"name": "Reviews Marquee"}],
+  "default": {
+    "blocks": [
+      {"type": "review", "settings": {"quote": "Ich trage das Set fast jeden Tag — der Stoff fühlt sich so gut an, dass ich direkt noch eins in Eisblau bestellt habe.", "name": "Lea S.", "initials": "LS", "product": "Rosé · M"}},
+      {"type": "review", "settings": {"quote": "Endlich Loungewear die auch unterwegs gut aussieht. Crop-Top top verarbeitet, Hose sitzt wie ein Traum.", "name": "Marie K.", "initials": "MK", "product": "Butter · S"}},
+      {"type": "review", "settings": {"quote": "Die Größen passen perfekt — sitzt wie maßgeschneidert.", "name": "Jana B.", "initials": "JB", "product": "Eisblau · M"}},
+      {"type": "review", "settings": {"quote": "Bester Loungewear-Kauf ever. Mein neues Lieblings-Outfit für Home-Office UND Coffee-Dates.", "name": "Sarah F.", "initials": "SF", "product": "Rosé · L"}},
+      {"type": "review", "settings": {"quote": "Match mit meiner Schwester war die beste Idee — wir lieben das Bundle!", "name": "Nora W.", "initials": "NW", "product": "Bundle · S+M"}},
+      {"type": "review", "settings": {"quote": "OBSESSED. Trage es zum Yoga, Reisen, Brunch. Brauche jetzt jede Farbe.", "name": "Anna P.", "initials": "AP", "product": "Butter · S"}}
+    ]
+  }
+}
+{% endschema %}

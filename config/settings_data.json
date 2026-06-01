@@ -1,0 +1,12 @@
+{
+  "current": {
+    "color_background": "#FAF7F2",
+    "color_text": "#131210",
+    "color_accent": "#E8859E",
+    "color_accent_deep": "#B85A75",
+    "color_rose": "#F2C8B5",
+    "color_butter": "#F4E69A",
+    "color_iceblue": "#BCDFEA"
+  },
+  "platform_customizations": {}
+}

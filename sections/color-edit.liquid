@@ -1,0 +1,59 @@
+<section class="color-edit" id="colors">
+  <div class="color-edit__head">
+    <h2>{{ section.settings.title }}</h2>
+    <p>{{ section.settings.subtitle }}</p>
+  </div>
+  <div class="color-edit__grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'color' %}
+        <a href="{{ block.settings.url }}" class="color-card" data-color="{{ block.settings.name }}">
+          <div class="color-card__image-wrap">
+            <img src="{{ block.settings.image | asset_url }}" alt="SOOLFY {{ block.settings.name }}" class="color-card__image">
+            {% if block.settings.fabric_image != blank %}
+              <img src="{{ block.settings.fabric_image | asset_url }}" alt="" class="color-card__fabric">
+            {% endif %}
+          </div>
+          <div class="color-card__info">
+            <div class="color-card__swatch" style="background: {{ block.settings.swatch_color }};"></div>
+            <div>
+              <div class="color-card__name">{{ block.settings.name }}</div>
+              <div class="color-card__desc">{{ block.settings.desc }}</div>
+            </div>
+          </div>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Color Edit",
+  "settings": [
+    { "type": "richtext", "id": "title", "default": "<p>Drei Farben.<br><em>Eine Mood.</em></p>" },
+    { "type": "text", "id": "subtitle", "default": "Jede Nuance kuratiert — für jeden Tag, jeden Moment, jede Stimmung. Hover für den Stoff-Detail-Look." }
+  ],
+  "blocks": [
+    {
+      "type": "color",
+      "name": "Farb-Card",
+      "settings": [
+        { "type": "text", "id": "name", "default": "Rosé" },
+        { "type": "text", "id": "desc", "default": "Soft & romantisch" },
+        { "type": "color", "id": "swatch_color", "default": "#F2C8B5" },
+        { "type": "text", "id": "image", "label": "Asset-Name", "default": "pink_1_front.jpg", "info": "Datei muss in /assets liegen" },
+        { "type": "text", "id": "fabric_image", "label": "Hover Fabric Asset", "default": "fabric_pink.jpg" },
+        { "type": "url", "id": "url" }
+      ]
+    }
+  ],
+  "presets": [{"name": "Color Edit"}],
+  "default": {
+    "blocks": [
+      {"type": "color", "settings": {"name": "Rosé", "desc": "Soft & romantisch", "swatch_color": "#F2C8B5", "image": "pink_1_front.jpg", "fabric_image": "fabric_pink.jpg"}},
+      {"type": "color", "settings": {"name": "Butter", "desc": "Sunny & frisch", "swatch_color": "#F4E69A", "image": "yellow_1_front.jpg", "fabric_image": "fabric_yellow.jpg"}},
+      {"type": "color", "settings": {"name": "Eisblau", "desc": "Cool & clean", "swatch_color": "#BCDFEA", "image": "iceblue_1_front.jpg", "fabric_image": "fabric_blue.jpg"}}
+    ]
+  }
+}
+{% endschema %}

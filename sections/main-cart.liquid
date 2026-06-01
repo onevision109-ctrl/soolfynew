@@ -1,0 +1,47 @@
+<div class="wrap" style="padding: 4rem 0;">
+  <h1 style="font-family:'Fraunces',serif; font-size:2.5rem; margin-bottom:2rem;">Warenkorb</h1>
+  
+  {% if cart.item_count > 0 %}
+    <form action="/cart" method="post" novalidate>
+      <table class="size-table" style="width:100%;">
+        <thead>
+          <tr><th>Produkt</th><th>Preis</th><th>Menge</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr>
+              <td>
+                <strong>{{ item.product.title }}</strong><br>
+                {% for prop in item.properties %}
+                  {% unless prop.last == blank %}
+                    <small>{{ prop.first }}: {{ prop.last }}</small><br>
+                  {% endunless %}
+                {% endfor %}
+              </td>
+              <td>{{ item.price | money }}</td>
+              <td>
+                <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" style="width:60px; padding:.4rem; border:1px solid var(--border); border-radius:6px;">
+              </td>
+              <td>{{ item.line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      
+      <div style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center;">
+        <button type="submit" name="update" class="btn" style="border:1px solid var(--border); color:var(--fg);">Aktualisieren</button>
+        <div style="text-align:right;">
+          <p style="margin-bottom:1rem; font-family:'Fraunces',serif; font-size:1.5rem;">Total: {{ cart.total_price | money }}</p>
+          <button type="submit" name="checkout" class="atc">Zur Kasse</button>
+        </div>
+      </div>
+    </form>
+  {% else %}
+    <p>Dein Warenkorb ist leer.</p>
+    <a href="/" class="btn btn--dark">Weiter shoppen</a>
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "Main Cart", "settings": [] }
+{% endschema %}

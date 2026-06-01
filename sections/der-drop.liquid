@@ -1,0 +1,91 @@
+{% comment %}
+  Der Drop — 2 Produkt-Karten (Set + Move Suit) für die Startseite.
+{% endcomment %}
+
+<section class="der-drop" id="der-drop">
+  <div class="wrap">
+    <div class="der-drop__head">
+      <div class="der-drop__eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2 class="der-drop__title">{{ section.settings.title }}</h2>
+      <p class="der-drop__lead">{{ section.settings.lead }}</p>
+    </div>
+
+    <div class="der-drop__grid">
+      {% for block in section.blocks %}
+        <a class="der-drop__card" href="{{ block.settings.link }}">
+          <div class="der-drop__media">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.title | escape }}">
+            {% else %}
+              <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.title | escape }}">
+            {% endif %}
+            {% if block.settings.badge != blank %}
+              <span class="der-drop__badge">{{ block.settings.badge }}</span>
+            {% endif %}
+          </div>
+          <div class="der-drop__info">
+            <h3 class="der-drop__name">{{ block.settings.title }}</h3>
+            <p class="der-drop__sub">{{ block.settings.subtitle }}</p>
+            <div class="der-drop__price-row">
+              <span class="der-drop__price">{{ block.settings.price }}</span>
+              <span class="der-drop__cta">Ansehen →</span>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Der Drop (2 Produkte)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Drop 01 + 02" },
+    { "type": "text", "id": "title", "label": "Titel", "default": "Der ganze Drop." },
+    { "type": "textarea", "id": "lead", "label": "Lead", "default": "Loungewear für Zuhause, Sculpting für Bewegung. Beide gemacht aus dem Wunsch, sich gut zu fühlen." }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Produkt-Karte",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Soft Lounge Set" },
+        { "type": "text", "id": "subtitle", "label": "Untertitel", "default": "2-teiliges Set · 3 Farben" },
+        { "type": "text", "id": "price", "label": "Preis", "default": "ab 59,99 €" },
+        { "type": "text", "id": "badge", "label": "Badge", "default": "Bestseller" },
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback Asset Filename", "default": "pink_1_front.jpg" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Der Drop",
+      "blocks": [
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "Soft Lounge Set",
+            "subtitle": "2-teiliges Set · 3 Farben",
+            "price": "ab 59,99 €",
+            "badge": "Bestseller",
+            "fallback_asset": "pink_1_front.jpg"
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "title": "Move Suit",
+            "subtitle": "Sculpting Jumpsuit · 5 Farben",
+            "price": "ab 49,99 €",
+            "badge": "Neu · Drop 02",
+            "fallback_asset": "ms-onyx-front.jpg"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

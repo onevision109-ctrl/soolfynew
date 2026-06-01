@@ -1,0 +1,124 @@
+<div class="ticker">
+  <div class="ticker__track">
+    {% for block in section.blocks %}
+      {% if block.type == 'message' %}
+        <span>{{ block.settings.text | upcase }}</span>
+      {% endif %}
+    {% endfor %}
+    {% comment %}Duplicate for infinite scroll{% endcomment %}
+    {% for block in section.blocks %}
+      {% if block.type == 'message' %}
+        <span>{{ block.settings.text | upcase }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    {% comment %} Mobile: Burger Button (versteckt auf Desktop) {% endcomment %}
+    <button class="burger" aria-label="Menü öffnen" data-burger-open type="button">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a href="/" class="logo">
+      {{ section.settings.logo_text }}<small>{{ section.settings.logo_tagline }}</small>
+    </a>
+
+    {% comment %} Desktop Nav {% endcomment %}
+    <nav class="nav nav--desktop" aria-label="Hauptnavigation">
+      {% for link in linklists[section.settings.menu].links %}
+        <a href="{{ link.url }}"{% if link.title contains 'Sale' %} class="is-sale"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="icons">
+      <a href="/search" aria-label="Suche">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <a href="/account" aria-label="Konto" class="icon--hide-mobile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a href="/cart" aria-label="Warenkorb" class="icon--cart">
+        <svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        {% if cart.item_count > 0 %}
+          <span class="cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+
+{% comment %} ---------- Mobile Drawer (Off-Canvas) ---------- {% endcomment %}
+<div class="mobile-drawer" data-drawer aria-hidden="true">
+  <div class="mobile-drawer__overlay" data-drawer-close></div>
+  <aside class="mobile-drawer__panel" role="dialog" aria-label="Mobilnavigation">
+    <div class="mobile-drawer__head">
+      <a href="/" class="logo">{{ section.settings.logo_text }}<small>{{ section.settings.logo_tagline }}</small></a>
+      <button class="mobile-drawer__close" aria-label="Menü schließen" data-drawer-close type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Hauptnavigation mobil">
+      {% for link in linklists[section.settings.menu].links %}
+        <a href="{{ link.url }}"{% if link.title contains 'Sale' %} class="is-sale"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="mobile-drawer__sub">
+      <a href="/account">Mein Konto</a>
+      <a href="/pages/groessentabelle">Größentabelle</a>
+      <a href="/pages/versand">Versand & Rückgabe</a>
+      <a href="/pages/kontakt">Kontakt</a>
+    </div>
+    <div class="mobile-drawer__foot">
+      <span class="logo">SOOLFY<small>soft loungewear</small></span>
+      <p>© SOOLFY · made in Kiel</p>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function(){
+  var drawer = document.querySelector('[data-drawer]');
+  if(!drawer) return;
+  var open  = document.querySelector('[data-burger-open]');
+  var closeEls = document.querySelectorAll('[data-drawer-close]');
+  function setOpen(b){
+    drawer.classList.toggle('is-open', b);
+    drawer.setAttribute('aria-hidden', b ? 'false' : 'true');
+    document.body.style.overflow = b ? 'hidden' : '';
+  }
+  if(open) open.addEventListener('click', function(){ setOpen(true); });
+  closeEls.forEach(function(el){ el.addEventListener('click', function(){ setOpen(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') setOpen(false); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "text", "id": "logo_text", "label": "Logo Text", "default": "SOOLFY" },
+    { "type": "text", "id": "logo_tagline", "label": "Tagline unter Logo", "default": "soft loungewear" },
+    { "type": "link_list", "id": "menu", "label": "Hauptmenü", "default": "main-menu" }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Ticker Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Nachricht", "default": "NEW DROP" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {"type": "message", "settings": {"text": "NEW DROP — JETZT LIVE"}},
+      {"type": "message", "settings": {"text": "BUNDLE: 2 SETS FÜR 99€"}},
+      {"type": "message", "settings": {"text": "7-10 TAGE LIEFERZEIT"}},
+      {"type": "message", "settings": {"text": "30 TAGE RÜCKGABE"}},
+      {"type": "message", "settings": {"text": "SOFT LIKE NOTHING ELSE"}}
+    ]
+  }
+}
+{% endschema %}
